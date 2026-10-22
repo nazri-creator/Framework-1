@@ -1,0 +1,1 @@
+<h1>ini halaman edit <span><u>{{$namaProduk}}</u></span> dengan ID {{$id}} </h1>
