@@ -1,4 +1,11 @@
 <h1>ini halaman produk</h1>
+@if (@session('success'))
+    <h4 style="color:green">{{ session('success') }}</h4>
+@endif
+
+@if (@session('error'))
+    <h4 style="color:red">{{ session('error') }}</h4>
+@endif
 
 <a href="{{ route('product.create') }}">Tambah Data</a> <br>
 
@@ -6,22 +13,30 @@
     <thead>
         <tr>
             <th>No</th>
+            <th>ID</th>
             <th>Nama Produk</th>
             <th>Harga</th>
             <th>Stok</th>
+            <th>kategori</th>
             <th>Aksi</th>
         </tr>
     </thead>
     <tbody>
-        <tr>
-            <td>1</td>
-            <td>Bengbeng</td>
-            <td>Rp 2.500</td>
-            <td>25</td>
-            <td>
-                <a href="{{ route('product.edit')}}" class="btn btn-sm btn-primary">Edit</a>
-                <a href="#" class="btn btn-sm btn-danger">Hapus</a>
-            </td>
-        </tr>
+        @foreach ($produk as $p)
+            <tr>
+                <td>{{ $loop->iteration }}</td>
+                <td>{{ $p->id }}</td>
+                <td>{{ $p->nama_produk }}</td>
+                <td>{{ $p->harga }}</td>
+                <td>{{ $p->stok }}</td>
+                <td>{{ $p->id_kategori }}</td>
+                <td>
+                <div style="display: flex; gap: 10px; ">
+                    <a href="{{ route('product.edit', ['id' => $p->id]) }}">Edit</a> |
+                    <a href="#">Hapus</a>
+                </div>
+                </td>
+            </tr>
+        @endforeach
     </tbody>
 </table>
