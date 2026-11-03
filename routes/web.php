@@ -23,7 +23,9 @@ Route::delete('/product/delete/{id}', [ProductController::class, 'destroy'])->na
 Route::get('/supplier', [SupplierController::class, 'index'])->name('supplier.index');
 Route::get('/supplier/edit/{id?}', [SupplierController::class, 'edit'])->name('supplier.edit');
 Route::get('/supplier/create', [SupplierController::class, 'create'])->name('supplier.create');
+Route::put('/supplier/update/{id}', [SupplierController::class, 'update'])->name('supplier.update');
 Route::post('/supplier/store', [SupplierController::class, 'store'])->name('supplier.store');
+Route::delete('/supplier/delete/{id}', [SupplierController::class, 'destroy'])->name('supplier.delete');
 
 Route::get('/kategori', [KategoriController::class, 'index'])->name('kategori.index');
 Route::get('/kategori/edit/{id}', [KategoriController::class, 'edit'])->name('kategori.edit');

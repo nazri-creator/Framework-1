@@ -2,30 +2,22 @@
 
 namespace App\Http\Controllers;
 
+use Exception;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class SupplierController extends Controller
 {
     public function index()
     {
-        return view('supplier.index');
+        $supplier = DB::table('supplier')->get();
+        return view('supplier.index', compact('supplier'));
     }
 
-    public function edit($id = "")
+    public function edit($id)
     {
-
-        if ($id == 1) {
-            $namaSupplier = 'PT. Sumber Makmur';
-        } elseif ($id == 2) {
-            $namaSupplier = 'PT. Sumber Rejeki';
-        } elseif ($id == 3) {
-            $namaSupplier = 'PT. Sumber Sejahtera';
-        } elseif ($id == 4) {
-            $namaSupplier = 'PT. Sumber Berkah';
-        } else {
-            $namaSupplier = "Supplier tidak di temukan";
-        }
-        return view('supplier.edit', compact('id', 'namaSupplier'));
+        $supplier = DB::table('supplier')->where('id', $id)->first();
+        return view('supplier.edit', compact('id', 'supplier'));
     }
 
     public function create()
@@ -39,7 +31,49 @@ class SupplierController extends Controller
         $nama_supplier  = $request->input('nama_supplier');
         $alamat = $request->input('alamat');
         $no_hp = $request->input('no_hp');
+        try {
+            DB::table('supplier')->insert(
+                [
+                    'kode_supplier' => $kode_supplier,
+                    'nama_supplier' => $nama_supplier,
+                    'alamat' => $alamat,
+                    'no_hp' => $no_hp
+                ]
+            );
+            return redirect()->route('supplier.index')->with('success', 'Supplier Berhasil Di Simpan');
+        } catch (Exception $e) {
+            return redirect()->route('supplier.index')->with('error', 'Supplier Gagal Di Simpan');
+        }
+    }
 
-        return view('supplier.store', compact('kode_supplier', 'nama_supplier', 'alamat', 'no_hp'));
+    public function update(Request $request, $id)
+    {
+        $kode_supplier  = $request->input('kode_supplier');
+        $nama_supplier  = $request->input('nama_supplier');
+        $alamat = $request->input('alamat');
+        $no_hp = $request->input('no_hp');
+        try {
+            DB::table('supplier')->where('id', $id)->update([
+                'kode_supplier' => $kode_supplier,
+                'nama_supplier' => $nama_supplier,
+                'alamat' => $alamat,
+                'no_hp' => $no_hp
+            ]);
+
+            return redirect()->route('supplier.index')->with('success', 'Supplier Berhasil Di Update');
+        } catch (Exception $e) {
+
+        dd($e);
+            return redirect()->route('supplier.index')->with('error', 'Supplier Gagal Di Update');
+        }
+    }
+
+    public function destroy($id) {
+        try {
+            DB::table('supplier')->where('id', $id)->delete();
+            return redirect()->route('supplier.index')->with('success', 'Supplier Berhasil Di Hapus');
+        } catch (Exception $e) {
+            return redirect()->route('supplier.index')->with('error', 'Supplier Gagal Di Hapus');
+        }
     }
 }

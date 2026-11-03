@@ -1,4 +1,11 @@
 <h1>ini halaman supplier</h1>
+@if (@session('success'))
+    <h4 style="color:green">{{ session('success') }}</h4>
+@endif
+
+@if (@session('error'))
+    <h4 style="color:red">{{ session('error') }}</h4>
+@endif
 
 <a href="{{ route('supplier.create') }}">Tambah Data</a> <br>
 
@@ -14,52 +21,24 @@
         </tr>
     </thead>
     <tbody>
-        <tr>
-            <td>1</td>
-            <td>SUP001</td>
-            <td>PT. Sumber Makmur</td>
-            <td>08123456789</td>
-            <td>Jl. Raya No. 123</td>
-            <td>
-                <a href="{{ route('supplier.edit', ['id' => 1]) }}" class="btn btn-sm btn-primary">Edit</a>
-                <a href="#" class="btn btn-sm btn-danger">Hapus</a>
-            </td>
-        </tr>
-
-        <tr>
-            <td>2</td>
-            <td>SUP002</td>
-            <td>PT. Sumber Rejeki</td>
-            <td>08124542789</td>
-            <td>Jl. Raya No. 456</td>
-            <td>
-                <a href="{{ route('supplier.edit', ['id' => 2]) }}" class="btn btn-sm btn-primary">Edit</a>
-                <a href="#" class="btn btn-sm btn-danger">Hapus</a>
-            </td>
-        </tr>
-
-        <tr>
-            <td>3</td>
-            <td>SUP003</td>
-            <td>PT. Sumber Sejahtera</td>
-            <td>08125678901</td>
-            <td>Jl. Raya No. 789</td>
-            <td>
-                <a href="{{ route('supplier.edit', ['id' => 3]) }}" class="btn btn-sm btn-primary">Edit</a>
-                <a href="#" class="btn btn-sm btn-danger">Hapus</a>
-            </td>
-        </tr>
-
-        <tr>
-            <td>4</td>
-            <td>SUP004</td>
-            <td>PT. Sumber Makmur</td>
-            <td>08963255889</td>
-            <td>Jl. Raya No. 1011</td>
-            <td>
-                <a href="{{ route('supplier.edit', ['id' => 4]) }}" class="btn btn-sm btn-primary">Edit</a>
-                <a href="#" class="btn btn-sm btn-danger">Hapus</a>
-            </td>
-        </tr>
+        @foreach ($supplier as $s)
+            <tr>
+                <td>{{ $loop->iteration }}</td>
+                <td>{{ $s->kode_supplier }}</td>
+                <td>{{ $s->nama_supplier }}</td>
+                <td>{{ $s->no_hp }}</td>
+                <td>{{ $s->alamat }}</td>
+                <td>
+                    <div style="display: flex; gap: 10px; ">
+                        <a href="{{ route('supplier.edit', ['id' => $s->id]) }}">Edit</a> |
+                        <form action="{{ route('supplier.delete', ['id' => $s->id]) }}" method="POST" style="display:inline;">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" onclick="return confirm('Apakah Anda yakin ingin menghapus supplier ini?')">Hapus</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+        @endforeach
     </tbody>
 </table>
