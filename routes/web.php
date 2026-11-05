@@ -20,6 +20,7 @@ Route::post('/product/store', [ProductController::class, 'store'])->name('produc
 Route::put('/product/update/{id}', [ProductController::class, 'update'])->name('product.update');
 Route::delete('/product/delete/{id}', [ProductController::class, 'destroy'])->name('product.delete');
 
+
 Route::get('/supplier', [SupplierController::class, 'index'])->name('supplier.index');
 Route::get('/supplier/edit/{id?}', [SupplierController::class, 'edit'])->name('supplier.edit');
 Route::get('/supplier/create', [SupplierController::class, 'create'])->name('supplier.create');

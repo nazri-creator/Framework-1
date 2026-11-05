@@ -20,7 +20,14 @@
     </tr>
     <tr>
         <td>Kategori</td>
-        <td><input type="text" name="id_kategori"></td>
+        <td>
+            <select name="id_kategori">
+            <option value="">Pilih Kategori</option>
+                @foreach ($kategori as $k)
+                    <option value="{{ $k->id }}">{{ $k->nama_kategori }}</option>
+                @endforeach
+            </select>
+        </td>
     </tr>
     <tr class="text-center">
         <td><input type="submit" value="Simpan"></td>

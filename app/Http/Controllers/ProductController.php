@@ -8,22 +8,34 @@ use Illuminate\Support\Facades\DB;
 
 class ProductController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $produk = DB::table('produk')->get();
-        return view('produk.index', compact('produk'));
+        $nama_produk = $request->nama_produk;
+        $id_kategori = $request->id_kategori;
+        $query = DB::table('produk')->leftJoin('kategori', 'produk.id_kategori', '=', 'kategori.id')->select('produk.*', 'kategori.nama_kategori');
+        $kategori = DB::table('kategori')->get();
+        if ($nama_produk != "") {
+            $query->where('nama_produk', 'like', '%' . $nama_produk . '%');
+        }
+        if ($id_kategori != "") {
+            $query->where('produk.id_kategori', $id_kategori);
+        }
+        $produk = $query->paginate(5);
+
+        return view('produk.index', compact('produk', 'kategori'));
     }
 
     public function edit($id)
     {
-
+        $kategori = DB::table('kategori')->get();
         $produk = DB::table('produk')->where('id', $id)->first();
-        return view('produk.edit', compact('produk'));
+        return view('produk.edit', compact('produk', 'kategori'));
     }
 
     public function create()
     {
-        return view('produk.create');
+        $kategori = DB::table('kategori')->get();
+        return view('produk.create', compact('kategori'));
     }
 
     public function store(Request $request)
@@ -49,8 +61,9 @@ class ProductController extends Controller
         }
     }
 
-    public function update(Request $request, $id) {
-        
+    public function update(Request $request, $id)
+    {
+
         $kode_produk = $request->input('kode_produk');
         $nama_produk = $request->input('nama_produk');
         $harga = $request->input('harga');
@@ -72,7 +85,8 @@ class ProductController extends Controller
         }
     }
 
-    public function destroy($id) {
+    public function destroy($id)
+    {
         try {
             DB::table('produk')->where('id', $id)->delete();
             return redirect()->route('product.index')->with('success', 'Produk Berhasil Di Hapus');

@@ -9,6 +9,13 @@
 
 <a href="{{ route('kategori.create') }}">Tambah Data</a><br>
 
+<div style="margin-top: 10px; margin-bottom: 10px;">
+    <form action="{{ route('kategori.index') }}" method="GET">
+        <input type="text" name="nama_kategori" placeholder="Cari Kategori" value="{{ request('nama_kategori') }}">
+        <button type="submit">Cari</button>
+    </form>
+</div>
+
 <table border="1" cellpadding="7" cellspacing="0">
     <thead>
         <tr>
@@ -40,3 +47,4 @@
         @endforeach
     </tbody>
 </table>
+{{ $kategori->links()}}

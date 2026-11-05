@@ -8,9 +8,17 @@ use Illuminate\Support\Facades\DB;
 
 class KategoriController extends Controller
 {
-    public function index()
+    public function index(request $request)
     {
-        $kategori = DB::table('kategori')->get();
+        $nama_kategori = $request->nama_kategori;
+        // $kategori = DB::table('kategori')->get();
+        $query = DB::table('kategori');
+        if ($nama_kategori != "") {
+            $query->where('nama_kategori', 'like', '%' . $nama_kategori . '%');
+        }
+        $kategori = $query -> paginate(5);
+
+
         return view('kategori.index', compact('kategori'));
     }
 

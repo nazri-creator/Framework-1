@@ -4,7 +4,7 @@
     <table>
     <tr>
         <td>Nama Kategori</td>
-        <td><input type="text" name="nama_kategori"></td>
+        <td><input type="text" name="nama_kategori" placeholder="Isi Kategori"></td>
     </tr>
     <tr class="text-center">
         <td><input type="submit" value="Simpan"></td>
