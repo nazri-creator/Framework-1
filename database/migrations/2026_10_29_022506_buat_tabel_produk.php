@@ -19,6 +19,7 @@ return new class extends Migration
             $table->integer('harga');
             $table->bigInteger('id_kategori')->unsigned('kategori');
             $table->foreign('id_kategori')-> references('id')->on('kategori')->onDelete('restrict');
+            $table->timestamps();
         });
     }
 

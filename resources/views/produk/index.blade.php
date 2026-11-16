@@ -7,6 +7,10 @@
     <h4 style="color:red">{{ session('error') }}</h4>
 @endif
 
+    <a href="{{ route('product.index') }}">Produk |</a>
+    <a href="{{ route('supplier.index') }}">Supplier |</a>
+    <a href="{{ route('kategori.index') }}">Kategori</a> <br>
+
 <a href="{{ route('product.create') }}">Tambah Data</a> <br>
 
 
@@ -14,14 +18,14 @@
     <form action="{{ route('product.index') }}" method="GET">
         <input type="text" name="nama_produk" placeholder="Cari Produk" value="{{ request('nama_produk') }}">
 
-        <select name="id_kategori">
+        {{-- <select name="id_kategori">
             <option value="">Pilih Kategori</option>
             @foreach ($kategori as $k)
                 <option value="{{ $k->id }}" {{ request('id_kategori') == $k->id ? 'selected' : '' }}>
                     {{ $k->nama_kategori }}
                 </option>
             @endforeach
-        </select>
+        </select> --}}
 
         <button type="submit">Cari</button>
     </form>
@@ -48,7 +52,7 @@
                     <td>{{ $p->nama_produk }}</td>
                     <td>{{ $p->harga }}</td>
                     <td>{{ $p->stok }}</td>
-                    <td>{{ $p->id_kategori }}</td>
+                    <td>{{ $p->kategori->nama_kategori}}</td>
                     <td>
                         <div style="display: flex; gap: 10px; ">
                             <a href="{{ route('product.edit', ['id' => $p->id]) }}">Edit</a> |
@@ -63,4 +67,3 @@
             @endforeach
         </tbody>
     </table>
-    {{ $produk->links() }}

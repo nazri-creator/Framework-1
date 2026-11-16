@@ -1,5 +1,9 @@
 <h1>ini halaman edit supplier </h1>
 
+    <a href="{{ route('product.index') }}">Produk |</a>
+    <a href="{{ route('supplier.index') }}">Supplier |</a>
+    <a href="{{ route('kategori.index') }}">Kategori</a> <br>
+
 <form action="{{ route('supplier.update', ['id' => $supplier->id]) }}" method="POST">
     @csrf
     @method('PUT')

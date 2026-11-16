@@ -7,6 +7,10 @@
     <h4 style="color:red">{{ session('error') }}</h4>
 @endif
 
+    <a href="{{ route('product.index') }}">Produk |</a>
+    <a href="{{ route('supplier.index') }}">Supplier |</a>
+    <a href="{{ route('kategori.index') }}">Kategori</a> <br>
+
 <a href="{{ route('supplier.create') }}">Tambah Data</a> <br>
 
 <table border="1" cellpadding="7" cellspacing="0">

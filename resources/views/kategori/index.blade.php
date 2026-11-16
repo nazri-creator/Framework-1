@@ -1,4 +1,5 @@
 <h1>ini halaman kategori</h1>
+
 @if (@session('success'))
     <h4 style="color:green">{{ session('success') }}</h4>
 @endif
@@ -6,6 +7,10 @@
 @if (@session('error'))
     <h4 style="color:red">{{ session('error') }}</h4>
 @endif
+
+    <a href="{{ route('product.index') }}">Produk |</a>
+    <a href="{{ route('supplier.index') }}">Supplier |</a>
+    <a href="{{ route('kategori.index') }}">Kategori</a> <br>
 
 <a href="{{ route('kategori.create') }}">Tambah Data</a><br>
 
