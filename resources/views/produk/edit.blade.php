@@ -1,8 +1,11 @@
+@extends('layouts.app')
+@section('title') Halaman Edit Produk @endsection
+@section('content')
+
+
+
 <h1>ini halaman edit</h1>
 
-    <a href="{{ route('product.index') }}">Produk |</a>
-    <a href="{{ route('supplier.index') }}">Supplier |</a>
-    <a href="{{ route('kategori.index') }}">Kategori</a> <br>
 
 <form action="{{ route('product.update', ['id' => $produk->id]) }}" method="POST">
     @csrf
@@ -43,3 +46,4 @@
         </tr>
     </table>
 </form>
+@endsection

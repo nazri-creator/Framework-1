@@ -1,3 +1,8 @@
+@extends('layouts.app')
+@section('title') Halaman Produk @endsection
+@section('content')
+
+
 <h1>ini halaman produk</h1>
 @if (@session('success'))
     <h4 style="color:green">{{ session('success') }}</h4>
@@ -7,9 +12,6 @@
     <h4 style="color:red">{{ session('error') }}</h4>
 @endif
 
-    <a href="{{ route('product.index') }}">Produk |</a>
-    <a href="{{ route('supplier.index') }}">Supplier |</a>
-    <a href="{{ route('kategori.index') }}">Kategori</a> <br>
 
 <a href="{{ route('product.create') }}">Tambah Data</a> <br>
 
@@ -67,3 +69,5 @@
             @endforeach
         </tbody>
     </table>
+</div>
+@endsection
