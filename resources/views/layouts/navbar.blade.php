@@ -231,17 +231,15 @@
                   <!--begin::User Menu Dropdown-->
                   <li class="nav-item dropdown user-menu">
                       <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
-                          <img src="./assets/img/user2-160x160.jpg" class="user-image rounded-circle shadow"
-                              alt="Alexander Pierce" />
-                          <span class="d-none d-xl-inline">Alexander Pierce</span>
+                          <img src="" class="user-image rounded-circle shadow"
+                              alt="" />
+                          <span class="d-none d-xl-inline">Moch Nazri Nurrohim</span>
                       </a>
                       <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
                           <!--begin::User Image-->
                           <li class="user-header text-bg-primary">
-                              <img src="./assets/img/user2-160x160.jpg" class="rounded-circle shadow"
-                                  alt="Alexander Pierce" />
                               <p>
-                                  Alexander Pierce - Web Developer
+                                  Moch Nazri Nurorhim- Web Developer
                                   <small>Member since Nov. 2023</small>
                               </p>
                           </li>
