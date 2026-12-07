@@ -4,7 +4,7 @@
               <!--begin::Brand Link-->
               <a href="./index.html" class="brand-link">
                   <!--begin::Brand Image-->
-                  <img src="./assets/img/AdminLTELogo.png" alt="AdminLTE Logo" class="brand-image opacity-75 shadow" />
+
                   <!--end::Brand Image-->
                   <!--begin::Brand Text-->
                   <span class="brand-text fw-light">POS Nazri</span>
@@ -30,6 +30,7 @@
                   <!--begin::Sidebar Menu-->
                   <ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" data-accordion="false"
                       id="navigation">
+<<<<<<< HEAD
                           <li class="nav-item">
                               <a href="#"
                                   class="nav-link">
@@ -65,4 +66,44 @@
                               </a>
                           </li>
                   </ul>
+=======
+                      <li class="nav-item">
+                          <a href="/" class="nav-link {{ request()->is('/') ? 'active' : '' }}">
+                              <i class="nav-icon bi bi-speedometer"></i>
+                              <p>Dashboard</p>
+                          </a>
+                      </li>
+                      <li class="nav-item">
+                          <a href="{{ route('kategori.index') }}"
+                              class="nav-link {{ request()->routeIs('kategori.*') ? 'active' : '' }}">
+                              <i class="nav-icon bi  bi-tags"></i>
+                              <p>Kategori</p>
+                          </a>
+                      </li>
+                      <li class="nav-item">
+                          <a href="#" class="nav-link">
+                              <i class="nav-icon bi bi-people"></i>
+                              <p>Pelanggan</p>
+                          </a>
+                      </li>
+                      <li class="nav-item">
+                          <a href="{{ route('product.index') }}"
+                              class="nav-link {{ request()->routeIs('product.*') ? 'active' : '' }}">
+                              <i class="nav-icon bi  bi-box-seam"></i>
+                              <p>Produk</p>
+                          </a>
+                      </li>
+                      <li class="nav-item">
+                          <a href="{{ route('supplier.index') }}"
+                              class="nav-link {{ request()->routeIs('supplier.*') ? 'active' : '' }}">
+                              <i class="nav-icon bi bi-truck"></i>
+                              <p>Supplier</p>
+                          </a>
+                      </li>
+                  </ul>
+                  <!--end::Sidebar Menu-->
+              </nav>
+          </div>
+          <!--end::Sidebar Wrapper-->
+>>>>>>> b04041d48ffa8438ca6900eff154b1c812fdc05d
       </aside>
