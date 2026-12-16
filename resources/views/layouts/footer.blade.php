@@ -5,11 +5,7 @@
           <!--begin::Copyright-->
           <strong>
               Copyright &copy; 2026&nbsp;
-<<<<<<< HEAD
                 Moch Nazri Nurrohim
-=======
-              Moch Nazri Nurrohim
->>>>>>> b04041d48ffa8438ca6900eff154b1c812fdc05d
           </strong>
           All rights reserved.
           <!--end::Copyright-->

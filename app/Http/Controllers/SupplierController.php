@@ -11,6 +11,7 @@ class SupplierController extends Controller
     public function index()
     {
         $supplier = DB::table('supplier')->get();
+        $supplier = DB::table('supplier')->paginate(5);
         return view('supplier.index', compact('supplier'));
     }
 
