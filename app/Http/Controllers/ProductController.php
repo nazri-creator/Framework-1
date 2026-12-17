@@ -80,7 +80,6 @@ class ProductController extends Controller
             ]);
             return redirect()->route('product.index')->with('success', 'Produk Berhasil Di Simpan');
         } catch (Exception $e) {
-            // dd ($e->getMessage());
             return redirect()->route('product.index')->with('error', 'Produk Gagal Di Simpan');
         }
     }
@@ -110,9 +109,9 @@ class ProductController extends Controller
                 'id_kategori' => $id_kategori
             ]);
 
-            return redirect()->route('product.index')->with('success', 'Produk Berhasil Di Update');
+            return redirect()->route('product.index')->with('success', 'Produk Berhasil Di Edit');
         } catch (Exception $e) {
-            return redirect()->route('product.index')->with('error', 'Produk Gagal Di Update');
+            return redirect()->route('product.index')->with('error', 'Produk Gagal Di Edit');
         }
     }
 

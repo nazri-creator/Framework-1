@@ -1,22 +1,38 @@
 @extends('layouts.app')
-@section('title') Halaman Tambah Kategori @endsection
+@section('title')
+    Tambah Data
+@endsection
+@section('titlepage')
+    Tambah Data
+@endsection
 @section('content')
-
-
-<h1>Ini Halaman Create</h1>
-
-
-<form action="{{ route('kategori.store') }}" method="POST">
-    @csrf
-    <table>
-        <tr>
-            <td>Nama Kategori</td>
-            <td><input type="text" name="nama_kategori" placeholder="Isi Kategori"></td>
-        </tr>
-        <tr class="text-center">
-            <td><input type="submit" value="Simpan"></td>
-            <td><input type="reset" value="Reset"></td>
-        </tr>
-    </table>
-</form>
+    <div class="row">
+        <div class="col-6">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Input Data</h3>
+                </div>
+                <div class="card-body">
+                    <form method="POST" action="{{ route('kategori.store') }}">
+                        @csrf
+                        <div class="mb-2">
+                            <label for="" class="form-label">Nama Kategori</label>
+                            <input type="text" name="nama_kategori"
+                                class="form-control @error('nama_kategori') is-invalid @enderror" placeholder="Nama Kategori"
+                                value="{{ old('nama_kategori') }}">
+                            @error('nama_kategori')
+                                <div class="invalid-feedback" role="alert">
+                                    {{ $message }}
+                                </div>
+                            @enderror
+                        </div>
+                        <div class="mb-2">
+                            <button type="submit" class="btn btn-primary">Submit</button>
+                            <button type="reset" class="btn btn-danger">Reset</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
 @endsection

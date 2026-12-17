@@ -8,10 +8,16 @@ use Illuminate\Support\Facades\DB;
 
 class SupplierController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $supplier = DB::table('supplier')->get();
-        $supplier = DB::table('supplier')->paginate(5);
+        $nama_supplier = $request->nama_supplier;
+        $query = DB::table('supplier');
+
+        if ($nama_supplier != "") {
+            $query->where('nama_supplier', 'like', '%' . $nama_supplier . '%');
+        }
+
+        $supplier = $query->paginate(5);
         return view('supplier.index', compact('supplier'));
     }
 
@@ -28,8 +34,18 @@ class SupplierController extends Controller
 
     public function store(Request $request)
     {
-        $kode_supplier  = $request->input('kode_supplier');
-        $nama_supplier  = $request->input('nama_supplier');
+        $request->validate([
+            'kode_supplier' => 'required|unique:supplier,kode_supplier|max:10',
+            'nama_supplier' => 'required',
+            'alamat'        => 'required',
+            'no_hp'         => 'required|numeric',
+        ], [
+            'kode_supplier.unique' => 'Kode supplier sudah ada',
+            'no_hp.numeric'        => 'No telepon wajib angka',
+        ]);
+
+        $kode_supplier = $request->input('kode_supplier');
+        $nama_supplier = $request->input('nama_supplier');
         $alamat = $request->input('alamat');
         $no_hp = $request->input('no_hp');
         try {
@@ -43,14 +59,24 @@ class SupplierController extends Controller
             );
             return redirect()->route('supplier.index')->with('success', 'Supplier Berhasil Di Simpan');
         } catch (Exception $e) {
-            return redirect()->route('supplier.index')->with('error', 'Supplier Gagal Di Simpan');
+            return back()->withInput()->with('error', 'Supplier Gagal Di Simpan');
         }
     }
 
     public function update(Request $request, $id)
     {
-        $kode_supplier  = $request->input('kode_supplier');
-        $nama_supplier  = $request->input('nama_supplier');
+        $request->validate([
+            'kode_supplier' => 'required|max:10|unique:supplier,kode_supplier,' . $id,
+            'nama_supplier' => 'required',
+            'alamat'        => 'required',
+            'no_hp'         => 'required|numeric',
+        ], [
+            'kode_supplier.unique' => 'Kode supplier sudah ada',
+            'no_hp.numeric'        => 'No telepon wajib angka',
+        ]);
+
+        $kode_supplier = $request->input('kode_supplier');
+        $nama_supplier = $request->input('nama_supplier');
         $alamat = $request->input('alamat');
         $no_hp = $request->input('no_hp');
         try {
@@ -63,13 +89,12 @@ class SupplierController extends Controller
 
             return redirect()->route('supplier.index')->with('success', 'Supplier Berhasil Di Update');
         } catch (Exception $e) {
-
-        dd($e);
-            return redirect()->route('supplier.index')->with('error', 'Supplier Gagal Di Update');
+            return back()->withInput()->with('error', 'Supplier Gagal Di Update');
         }
     }
 
-    public function destroy($id) {
+    public function destroy($id)
+    {
         try {
             DB::table('supplier')->where('id', $id)->delete();
             return redirect()->route('supplier.index')->with('success', 'Supplier Berhasil Di Hapus');

@@ -1,17 +1,14 @@
 @extends('layouts.app')
-@section('title') Halaman Kategori @endsection
-@section('content')
+@section('title') Store Data @endsection
+@section('title')
 
-<h1>Kategori Berhasil di Simpan</h1>
-
-
-
- <table border="1" cellpadding="7" cellspacing="0">
-    <tr width="100%">
-        <td>Nama Kategori</td>
+<h1>Data Kategori Berhasil Disimpan</h1>
+<table border="1" cellspacing="5">
+    <tr>
+        <td>Nama Produk</td>
         <td>:</td>
         <td>{{ $nama_kategori }}</td>
     </tr>
-    </table>    
-</form>
+</table>
+<a href="{{ route('kategori.create') }}">Kembali</a>
 @endsection

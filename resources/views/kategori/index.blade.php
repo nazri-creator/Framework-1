@@ -1,56 +1,104 @@
 @extends('layouts.app')
-@section('title') Halaman Kategori @endsection
+@section('title')
+    Halaman Kategori
+@endsection
+@section('titlepage')
+    Halaman Kategori
+@endsection
 @section('content')
-<h1>ini halaman kategori</h1>
+    @if (session('success'))
+        <div class="alert alert-success" role="alert">
+            {{ session('success') }}
+        </div>
+    @endif
 
-@if (session('success'))
-    <h4 style="color:green">{{ session('success') }}</h4>
-@endif
+    @if (session('error'))
+        <div class="alert alert-danger" role="alert">
+            {{ session('error') }}
+        </div>
+    @endif
 
-@if (session('error'))
-    <h4 style="color:red">{{ session('error') }}</h4>
-@endif
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">Data Kategori</h3>
 
+            <div class="card-tools">
+                <button type="button" class="btn btn-tool" data-lte-toggle="card-collapse" aria-label="Collapse card">
+                    <i data-lte-icon="expand" class="bi bi-plus-lg"></i>
+                    <i data-lte-icon="collapse" class="bi bi-dash-lg"></i>
+                </button>
+                <button type="button" class="btn btn-tool" data-lte-toggle="card-remove" aria-label="Remove card">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+        </div>
 
-<a href="{{ route('kategori.create') }}">Tambah Data</a><br>
+        <div class="card-body">
+            <div class="row mb-2">
+                <div class="col">
+                    <a href="{{ route('kategori.create') }}" class="btn btn-primary mb-2">Tambah Data</a>
+                </div>
+            </div>
 
-<div style="margin-top: 10px; margin-bottom: 10px;">
-    <form action="{{ route('kategori.index') }}" method="GET">
-        <input type="text" name="nama_kategori" placeholder="Cari Kategori" value="{{ request('nama_kategori') }}">
-        <button type="submit">Cari</button>
-    </form>
-</div>
+            <div class="row mb-2">
+                <div class="col">
+                    <form action="{{ route('kategori.index') }}" method="GET">
+                        <div class="row">
+                            <div class="col">
+                                <input type="text" name="nama_kategori" placeholder="Cari Kategori"
+                                    value="{{ request('nama_kategori') }}" class="form-control">
+                            </div>
 
-<table border="1" cellpadding="7" cellspacing="0">
-    <thead>
-        <tr>
-            <th>No</th>
-            <th>ID</th>
-            <th>Nama Kategori</th>
-            <th>Aksi</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach ($kategori as $k)
-            <tr>
-                <td>{{ $loop->iteration }}</td>
-                <td>{{ $k->id }}</td>
-                <td>{{ $k->nama_kategori }}</td>
-                <td>
-                    <div style="display: flex; gap: 10px; ">
-                        <a href="{{ route('kategori.edit', ['id' => $k->id]) }}">Edit</a> |
-                        <form action="{{route('kategori.delete', ['id' => $k->id])}}" method="POST"
+                            <div class="col">
+                                <button type="submit" class="btn btn-success mb-2">Cari</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
 
-                            onsubmit="return confirm('Apakah Anda yakin ingin menghapus kategori ini?')">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" style="backround: none; border: none;">Hapus</button>
-                        </form>
-                    </div>
-                </td>
-            </tr>
-        @endforeach
-    </tbody>
-</table>
-{{ $kategori->links()}}
+            <div class="row mb-2">
+                <div class="col">
+                    <table border="1" cellpadding="7" cellspacing="0" class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>ID</th>
+                                <th>Nama Kategori</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach ($kategori as $k)
+                                <tr>
+                                    <td>{{ $kategori->firstItem() + $loop->index }}</td>
+                                    <td>{{ $k->id }}</td>
+                                    <td>{{ $k->nama_kategori }}</td>
+                                    <td>
+                                        <div style="display: flex; gap: 10px; ">
+                                            <a href="{{ route('kategori.edit', ['id' => $k->id]) }}"
+                                                class="btn btn-primary btn-sm">
+                                                <i class="bi bi-pen"></i>
+                                            </a>
+                                            <form action="{{ route('kategori.delete', ['id' => $k->id]) }}" method="POST"
+                                                onsubmit="return confirm('Apakah Anda yakin ingin menghapus kategori ini?')">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="btn btn-danger btn-sm">
+                                                    <i class="bi bi-trash"></i></button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-footer">
+            {{ $kategori->withQueryString()->links() }}
+        </div>
+    </div>
 @endsection
