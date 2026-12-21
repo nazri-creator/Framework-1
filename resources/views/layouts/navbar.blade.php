@@ -105,7 +105,7 @@
                       <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
                           <img src="./assets/img/user2-160x160.jpg" class="user-image rounded-circle shadow"
                               alt="Alexander Pierce" />
-                          <span class="d-none d-xl-inline">Moch Nazri Nurrohim</span>
+                          <span class="d-none d-xl-inline">{{ auth()->user()->name }}</span>
                       </a>
                       <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
                           <!--begin::User Image-->

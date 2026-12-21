@@ -310,3 +310,8 @@
             },
         });
     </script>
+
+    
+    {{-- Jquery --}}
+    <script src="https://code.jquery.com/jquery-3.8.0.min.js" integrity="sha256-Qsm+tn0R947bY3ltDZv7B00PwaILR61y/Lf7Dz3Gpv4=" crossorigin="anonymous"></script>
+    @stack('myscript')

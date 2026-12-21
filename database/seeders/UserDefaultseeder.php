@@ -14,10 +14,9 @@ class UserDefaultseeder extends Seeder
      */
     public function run(): void
     {
-         User::create([
-            'name' => 'admin',
-            'email' => 'admin@gmail.com',
-            'password' => Hash::make('admin123')
-        ]);
+        User::updateOrCreate(
+            ['email' => 'admin@gmail.com'],
+            ['name' => 'admin', 'password' => Hash::make('admin123')]
+        );
     }
-    }
+}
